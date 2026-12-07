@@ -65,6 +65,7 @@ import { EventPosterCardSkeleton } from "@/components/events/EventPosterCardSkel
 import { EventCardSection } from "@/components/events/EventCardSection";
 import ScheduleTimelineSection from "./sections/ScheduleTimelineSection";
 import EventRulesSection from "./sections/EventRulesSection";
+import ScrollTypingSection from "./sections/ScrollTypingSection";
 
 function ToastSection() {
   const { toast } = useToast();
@@ -970,6 +971,7 @@ export default function UIShowcasePage() {
       <BackToTopButtonSection />
       <ScheduleTimelineSection />
       <EventRulesSection />
+      <ScrollTypingSection />
 
       <EventCardSection />
     </div>
