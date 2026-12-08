@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-
+import ThemeToggle from "@/components/theme/ThemeToggle";
 import { navLinks } from "./nav-links";
 import { useFocusTrap } from "@/lib/hooks/useFocusTrap";
 import { useScrollLock } from "@/lib/hooks/useScrollLock";
@@ -42,16 +42,18 @@ export default function MobileMenu() {
     };
   }, [isOpen]);
 
-  return (
-    <div className="md:hidden">
-      <button
+ return (
+  <div className="flex items-center gap-2 md:hidden">
+    <ThemeToggle />
+
+    <button
         ref={triggerRef}
         type="button"
         aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
         aria-expanded={isOpen}
         aria-controls="mobile-navigation"
         onClick={() => setIsOpen((previous) => !previous)}
-        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-high transition-colors hover:bg-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-fg hover:bg-card-hover"
       >
         {isOpen ? <X size={24} /> : <Menu size={24} />}
       </button>
@@ -60,14 +62,14 @@ export default function MobileMenu() {
         <div
           ref={menuRef}
           id="mobile-navigation"
-          className="fixed inset-0 z-50 flex min-h-screen flex-col bg-canvas px-6 pb-8 pt-20"
+          className="fixed inset-0 z-50 flex min-h-screen flex-col bg-bg px-6 pb-8 pt-20"
         >
           <div className="flex justify-end">
             <button
               type="button"
               aria-label="Close navigation menu"
               onClick={() => setIsOpen(false)}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-high hover:bg-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-fg hover:bg-card-hover"
             >
               <X size={24} />
             </button>
@@ -84,7 +86,7 @@ export default function MobileMenu() {
                       aria-current={isActive ? "page" : undefined}
                       onClick={() => setIsOpen(false)}
                       className={`flex min-h-12 items-center border-b border-line text-lg font-medium ${
-                        isActive ? "text-high" : "text-body hover:text-high"
+                        isActive ? "text-fg" : "text-fg2 hover:text-fg"
                       }`}
                     >
                       {link.label}
