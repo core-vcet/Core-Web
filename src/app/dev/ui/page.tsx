@@ -66,6 +66,8 @@ import { EventCardSection } from "@/components/events/EventCardSection";
 import ScheduleTimelineSection from "./sections/ScheduleTimelineSection";
 import EventRulesSection from "./sections/EventRulesSection";
 import ScrollTypingSection from "./sections/ScrollTypingSection";
+import { FeaturedProjectCardSection } from "./sections/FeaturedProjectCardSection";
+import { ProjectRowSection } from "./sections/ProjectRowSection";
 
 function ToastSection() {
   const { toast } = useToast();
@@ -974,6 +976,8 @@ export default function UIShowcasePage() {
       <ScrollTypingSection />
 
       <EventCardSection />
+      <FeaturedProjectCardSection />
+      <ProjectRowSection />
     </div>
   );
 }
