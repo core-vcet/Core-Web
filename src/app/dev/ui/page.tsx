@@ -66,6 +66,7 @@ import { EventPosterCardSkeleton } from "@/components/events/EventPosterCardSkel
 import { EventCardSection } from "@/components/events/EventCardSection";
 import ScheduleTimelineSection from "./sections/ScheduleTimelineSection";
 import EventRulesSection from "./sections/EventRulesSection";
+import { EventModalSection } from "./sections/EventModalSection";
 import RegistrationModalSection from "./sections/RegistrationModalSection";
 import ScrollTypingSection from "./sections/ScrollTypingSection";
 import { FeaturedProjectCardSection } from "./sections/FeaturedProjectCardSection";
@@ -971,6 +972,7 @@ export default function UIShowcasePage() {
       <BackToTopButtonSection />
       <ScheduleTimelineSection />
       <EventRulesSection />
+      <EventModalSection />
             <RegistrationModalSection />
       <ScrollTypingSection />
 

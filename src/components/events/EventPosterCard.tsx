@@ -10,13 +10,16 @@ export function EventPosterCard({
   event,
   onOpen,
   onRegister,
+  registered = false,
 }: {
   event: EventSummary;
   onOpen: (slug: string) => void;
   onRegister?: (slug: string) => void;
+  registered?: boolean;
 }) {
   const date = formatEventDate(event.startsAt);
-  const full = event.registeredCount >= event.capacity;
+  const full =
+    event.capacity > 0 && event.registeredCount >= event.capacity;
   const closed = event.status !== "open";
 
   return (
@@ -36,17 +39,38 @@ export function EventPosterCard({
       </button>
       <div className="p-4">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="min-w-0 break-words font-semibold text-fg">{event.title}</h3>
+          <h3 className="min-w-0 break-words [overflow-wrap:anywhere] font-semibold text-fg">{event.title}</h3>
           <Badge variant={event.status === "open" ? "filled" : "outline"} mono>{event.status.toUpperCase()}</Badge>
         </div>
         <p className="mt-2 text-sm text-fg2">{date.month} {date.day} · {date.time} · {event.venue}</p>
         {event.team && <p className="text-sm text-fg3">{event.team}</p>}
-        <p className="mt-3 font-mono text-xs text-fg3">{event.registeredCount} / {event.capacity} seats</p>
+        <p className="mt-3 font-mono text-xs text-fg3">
+          {event.capacity > 0
+            ? `${event.registeredCount} / ${event.capacity} seats`
+            : `${event.registeredCount} registered · no capacity limit`}
+        </p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Button variant="secondary" onClick={() => onOpen(event.slug)}>Schedule & rules</Button>
-          <Button variant="primary" disabled={closed || full} onClick={() => onRegister?.(event.slug)}>
-            {closed ? "Registration Closed" : full ? "Event Full" : "Register"}
+          <Button variant="secondary" onClick={() => onOpen(event.slug)}>
+            Schedule &amp; rules
           </Button>
+          {registered ? (
+            <>
+              <Button variant="secondary" disabled>
+                Registered
+              </Button>
+              <Button variant="secondary" onClick={() => onOpen(event.slug)}>
+                View pass
+              </Button>
+            </>
+          ) : (
+            <Button
+              variant="primary"
+              disabled={closed || full}
+              onClick={() => onRegister?.(event.slug)}
+            >
+              {closed ? "Registration Closed" : full ? "Event Full" : "Register"}
+            </Button>
+          )}
         </div>
       </div>
     </article>

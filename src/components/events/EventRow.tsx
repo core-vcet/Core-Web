@@ -13,7 +13,8 @@ export interface EventCardProps {
 
 export function EventRow({ event, onOpen, onRegister }: EventCardProps) {
   const date = formatEventDate(event.startsAt);
-  const full = event.registeredCount >= event.capacity;
+  const full =
+    event.capacity > 0 && event.registeredCount >= event.capacity;
   const closed = event.status !== "open";
   const disabled = closed || full;
 
@@ -40,7 +41,9 @@ export function EventRow({ event, onOpen, onRegister }: EventCardProps) {
           </Badge>
         </div>
         <p className="mt-2 font-mono text-xs text-fg3">
-          {event.registeredCount} / {event.capacity} seats
+          {event.capacity > 0
+            ? `${event.registeredCount} / ${event.capacity} seats`
+            : `${event.registeredCount} registered`}
         </p>
       </div>
       <Button

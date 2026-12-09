@@ -42,6 +42,7 @@ interface RegistrationModalProps {
   >;
   open: boolean;
   onClose: () => void;
+  onRegistered?: () => void;
   previewState?: RegistrationState;
 }
 
@@ -49,6 +50,7 @@ export function RegistrationModal({
   event,
   open,
   onClose,
+  onRegistered,
   previewState,
 }: RegistrationModalProps) {
   const { toast } = useToast();
@@ -210,6 +212,7 @@ export function RegistrationModal({
       await registerForEvent(event.slug, input);
 
       setRegistrationState("success");
+      onRegistered?.();
 
       toast({
         type: "success",

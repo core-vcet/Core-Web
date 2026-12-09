@@ -7,6 +7,7 @@ export interface RegistrationResponse {
 
 export interface MyRegistrationItem {
   id: string;
+  passCode: string;
   status: string;
   registeredAt: string;
   event: {
