@@ -66,6 +66,7 @@ import { EventCardSection } from "@/components/events/EventCardSection";
 import ScheduleTimelineSection from "./sections/ScheduleTimelineSection";
 import EventRulesSection from "./sections/EventRulesSection";
 import RegistrationModalSection from "./sections/RegistrationModalSection";
+import ScrollTypingSection from "./sections/ScrollTypingSection";
 import { FeaturedProjectCardSection } from "./sections/FeaturedProjectCardSection";
 import { ProjectRowSection } from "./sections/ProjectRowSection";
 
@@ -974,6 +975,8 @@ export default function UIShowcasePage() {
       <ScheduleTimelineSection />
       <EventRulesSection />
             <RegistrationModalSection />
+      <ScrollTypingSection />
+
       <EventCardSection />
       <FeaturedProjectCardSection />
       <ProjectRowSection />
