@@ -175,3 +175,22 @@ h6 {
     transition: none;
   }
 }
+/* Home hero emblem orbit */
+.emblem-orbit {
+  animation: emblem-orbit 60s linear infinite;
+}
+
+@keyframes emblem-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emblem-orbit {
+    animation: none !important;
+  }
+}
