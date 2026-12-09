@@ -73,6 +73,8 @@ import ScrollTypingSection from "./sections/ScrollTypingSection";
 import { FeaturedProjectCardSection } from "./sections/FeaturedProjectCardSection";
 import { ProjectRowSection } from "./sections/ProjectRowSection";
 import { ProjectTabsSection } from "./sections/ProjectTabsSection";
+import PillarGridSection from "./sections/PillarGridSection";
+import MilestoneTimelineSection from "./sections/MilestoneTimelineSection";
 
 import { MetricsBar } from "@/components/home/MetricsBar";
 import { MetricsBarSkeleton } from "@/components/home/MetricsBarSkeleton";
@@ -976,6 +978,8 @@ export default function UIShowcasePage() {
       <EventModalSection />
             <RegistrationModalSection />
       <ScrollTypingSection />
+      <PillarGridSection />
+      <MilestoneTimelineSection />
 
       {/* Home metrics */}
       <section id="metrics-bar" className="space-y-6">
