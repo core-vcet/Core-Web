@@ -21,25 +21,24 @@ interface ToastProps {
   onDismiss: (id: string) => void;
 }
 
-const toastStyles: Record<ToastType, {
-  icon: typeof CheckCircle2;
-  color: string;
-  border: string;
-}> = {
+const toastStyles: Record<
+  ToastType,
+  {
+    icon: typeof CheckCircle2;
+    label: string;
+  }
+> = {
   success: {
     icon: CheckCircle2,
-    color: "text-fg",
-    border: "border-l-fg",
+    label: "Success",
   },
   error: {
     icon: AlertCircle,
-    color: "text-fg",
-    border: "border-l-fg",
+    label: "Error",
   },
   info: {
     icon: Info,
-    color: "text-fg",
-    border: "border-l-fg",
+    label: "Info",
   },
 };
 
@@ -53,21 +52,22 @@ export function Toast({ toast, onDismiss }: ToastProps) {
       aria-live={toast.type === "error" ? "assertive" : "polite"}
       className={[
         "flex w-full items-start gap-3 rounded-xl",
-        "border border-line border-l-4",
-        style.border,
-        "bg-card p-4",
+        "border border-line border-l-4 border-l-accent",
+        "bg-card p-4 shadow-xl",
+        "animate-in fade-in slide-in-from-bottom-2",
       ].join(" ")}
     >
       <Icon
         size={21}
-        className={`${style.color} mt-0.5 shrink-0`}
+        className="mt-0.5 shrink-0 text-accent"
         aria-hidden="true"
       />
 
       <div className="min-w-0 flex-1">
         <p className="text-xs font-semibold uppercase text-fg">
-          {toast.type === "success" ? "Success" : toast.type === "error" ? "Error" : "Info"}
+          {style.label}
         </p>
+
         <p className="text-sm font-semibold text-fg">
           {toast.title}
         </p>

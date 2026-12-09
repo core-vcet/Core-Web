@@ -29,11 +29,9 @@ export default function RootLayout({
       className={`${inter.variable} ${jetBrainsMono.variable} ${pixelifySans.variable}`}
     >
       <head>
-  <ThemeScript />
-</head>
-      <body
-        className="min-h-screen bg-bg text-fg2 antialiased"
-      >
+        <ThemeScript />
+      </head>
+      <body className="min-h-screen bg-bg text-fg2 antialiased">
         <ToastProvider>
           <div id="app-root" className="flex min-h-screen flex-col">
             <a

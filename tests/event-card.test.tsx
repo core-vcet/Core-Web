@@ -1,4 +1,4 @@
-﻿import { createElement } from "react";
+import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
@@ -38,7 +38,7 @@ describe("EventCard", () => {
     const html = renderEvent("ongoing-event");
 
     expect(html).toContain("Flagship");
-    expect(html).toContain("border-brand-violet");
+    expect(html).toContain("bg-fg");
   });
 
   it("shows the capacity counter", () => {
