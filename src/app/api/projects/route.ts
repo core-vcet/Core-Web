@@ -11,7 +11,7 @@ export async function GET(req: NextRequest) {
       status: searchParams.get("status") || undefined,
       category: searchParams.get("category") || undefined,
       featured: searchParams.get("featured") || undefined,
-      search: searchParams.get("search") || undefined,
+      search: searchParams.get("q") || searchParams.get("search") || undefined,
       page: searchParams.get("page") || undefined,
       limit: searchParams.get("limit") || undefined,
     });

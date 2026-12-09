@@ -70,6 +70,7 @@ import RegistrationModalSection from "./sections/RegistrationModalSection";
 import ScrollTypingSection from "./sections/ScrollTypingSection";
 import { FeaturedProjectCardSection } from "./sections/FeaturedProjectCardSection";
 import { ProjectRowSection } from "./sections/ProjectRowSection";
+import { ProjectTabsSection } from "./sections/ProjectTabsSection";
 
 import { MetricsBar } from "@/components/home/MetricsBar";
 import { MetricsBarSkeleton } from "@/components/home/MetricsBarSkeleton";
@@ -1070,6 +1071,7 @@ export default function UIShowcasePage() {
       <EventCardSection />
       <FeaturedProjectCardSection />
       <ProjectRowSection />
+      <ProjectTabsSection />
     </div>
   );
 }

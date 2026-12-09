@@ -140,7 +140,7 @@ export async function listPublicProjects(query: PublicProjectsQueryInput) {
     ];
   }
 
-  const [projects, total] = await prisma.$transaction([
+  const [projects, total, categories] = await prisma.$transaction([
     prisma.project.findMany({
       where,
       skip: (page - 1) * limit,
@@ -149,10 +149,22 @@ export async function listPublicProjects(query: PublicProjectsQueryInput) {
       select: projectPublicSelect,
     }),
     prisma.project.count({ where }),
+    prisma.project.findMany({
+      where: {
+        approvalStatus: ApprovalStatus.PUBLISHED,
+        category: { not: null },
+      },
+      distinct: ["category"],
+      orderBy: { category: "asc" },
+      select: { category: true },
+    }),
   ]);
 
   return {
     items: projects.map(formatProject),
+    categories: categories
+      .map((project) => project.category)
+      .filter((category): category is string => Boolean(category)),
     pagination: {
       page,
       limit,

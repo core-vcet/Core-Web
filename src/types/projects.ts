@@ -4,7 +4,7 @@ export interface ProjectSummary {
   summary: string;
   coverUrl?: string;
   domain: string;
-  status: "in_progress" | "completed" | "archived";
+  status: "idea" | "in_progress" | "completed" | "deployed" | "archived";
   technologies: string[];
   lead?: { name: string; avatarUrl?: string };
   liveUrl?: string;

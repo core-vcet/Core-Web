@@ -3,13 +3,16 @@
 import { ExternalLink, GitBranch } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { TechChip } from "@/components/ui/TechChip";
 import type { ProjectCardProps } from "@/types/projects";
 
 const STATUS_LABELS = {
+  idea: "Idea",
   in_progress: "In progress",
   completed: "Completed",
+  deployed: "Deployed",
   archived: "Archived",
 } as const;
 
@@ -54,6 +57,14 @@ export function ProjectRow({ project, onOpenSpecs }: ProjectCardProps) {
           {STATUS_LABELS[project.status]}
         </Badge>
         <div className="flex flex-wrap items-center gap-2">
+          {project.hasSpecs && (
+            <Button
+              variant="secondary"
+              onClick={() => onOpenSpecs(project.slug)}
+            >
+              Specs
+            </Button>
+          )}
           {project.liveUrl && (
             <a
               href={project.liveUrl}

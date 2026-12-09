@@ -68,6 +68,7 @@ describe("project cards", () => {
 
     expect(html).toContain("In progress");
     expect(html).toContain("CoRE Platform");
+    expect(html).toContain("Specs");
     expect(html).not.toContain("PostgreSQL");
     expect(html).not.toContain("+");
   });
