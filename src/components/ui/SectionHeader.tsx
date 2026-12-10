@@ -36,7 +36,7 @@ export function SectionHeader({
           {action && (
             <Link
               href={action.href}
-              className="mt-2 inline-flex min-h-[44px] items-center text-sm font-semibold uppercase text-fg hover:underline"
+              className="mt-2 inline-flex min-h-11 min-w-11 items-center text-sm font-semibold uppercase text-fg hover:underline"
             >
               {action.label}
             </Link>

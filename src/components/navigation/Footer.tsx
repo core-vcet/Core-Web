@@ -14,7 +14,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
           {/* Brand */}
           <div>
-            <Link href="/" aria-label="CoRE VCET home" className="mb-4 inline-flex">
+            <Link
+              href="/"
+              aria-label="CoRE VCET home"
+              className="mb-4 inline-flex min-h-11 items-center"
+            >
               <Wordmark />
             </Link>
 
@@ -35,7 +39,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-fg2 hover:text-fg"
+                    className="inline-flex min-h-11 min-w-11 items-center text-sm text-fg2 hover:text-fg"
                   >
                     {link.label}
                   </Link>

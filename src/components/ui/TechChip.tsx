@@ -27,7 +27,7 @@ export function TechChip({
     return (
       <Link
         href={href}
-        className={`${baseClasses} hover:border-fg`}
+        className={`${baseClasses} min-h-11 min-w-11 justify-center hover:border-fg`}
       >
         {text}
       </Link>

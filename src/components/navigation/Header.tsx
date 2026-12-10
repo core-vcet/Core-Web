@@ -13,25 +13,27 @@ export default function Header() {
         <Link
           href="/"
           aria-label="CoRE VCET home"
-          className="flex shrink-0 items-center gap-2"
+          className="flex min-h-11 shrink-0 items-center gap-2"
         >
           <Wordmark />
         </Link>
 
         {/* Desktop navigation */}
-        <div className="hidden md:flex md:items-center">
+        <div className="hidden lg:flex lg:items-center">
           <Navbar />
         </div>
 
         {/* Desktop actions */}
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <Button asChild variant="primary" size="md">
             <Link href="/join">Join CoRE</Link>
           </Button>
         </div>
 
         {/* Mobile navigation */}
-        <MobileMenu />
+        <div className="lg:hidden">
+          <MobileMenu />
+        </div>
       </div>
     </header>
   );

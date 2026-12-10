@@ -20,7 +20,7 @@ export default function Navbar() {
               <Link
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative inline-flex min-h-11 items-center text-sm font-medium ${
+                className={`relative inline-flex min-h-11 min-w-11 items-center justify-center text-sm font-medium ${
                   isActive ? "text-fg font-semibold" : "text-fg2 hover:text-fg"
                 }`}
               >

@@ -137,7 +137,7 @@ export function PeopleFilters({
             aria-pressed={selected}
             onClick={() => update(toggleSkill(current, skill))}
             className={[
-              "min-h-10 rounded-full border px-3 py-2 text-sm font-medium transition-colors",
+              "min-h-11 min-w-11 rounded-full border px-3 py-2 text-sm font-medium transition-colors",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg",
               selected
                 ? "border-btn bg-btn text-btn-text"
@@ -304,7 +304,7 @@ export function PeopleFilters({
               type="button"
               onClick={() => removeFilter("q")}
               aria-label="Remove filter Search"
-              className="inline-flex min-h-9 items-center gap-2 rounded-full border border-line-strong bg-card px-3 text-sm text-fg"
+              className="inline-flex min-h-11 min-w-11 items-center gap-2 rounded-full border border-line-strong bg-card px-3 text-sm text-fg"
             >
               Search: {value.q}
               <X size={14} aria-hidden="true" />
@@ -316,7 +316,7 @@ export function PeopleFilters({
               type="button"
               onClick={() => removeFilter("batch")}
               aria-label="Remove filter Batch"
-              className="inline-flex min-h-9 items-center gap-2 rounded-full border border-line-strong bg-card px-3 text-sm text-fg"
+              className="inline-flex min-h-11 min-w-11 items-center gap-2 rounded-full border border-line-strong bg-card px-3 text-sm text-fg"
             >
               {value.batch}
               <X size={14} aria-hidden="true" />
@@ -328,7 +328,7 @@ export function PeopleFilters({
               type="button"
               onClick={() => removeFilter("role")}
               aria-label="Remove filter Role"
-              className="inline-flex min-h-9 items-center gap-2 rounded-full border border-line-strong bg-card px-3 text-sm text-fg"
+              className="inline-flex min-h-11 min-w-11 items-center gap-2 rounded-full border border-line-strong bg-card px-3 text-sm text-fg"
             >
               {value.role}
               <X size={14} aria-hidden="true" />
@@ -341,7 +341,7 @@ export function PeopleFilters({
               type="button"
               onClick={() => removeFilter("skill", skill)}
               aria-label={`Remove filter ${skill}`}
-              className="inline-flex min-h-9 items-center gap-2 rounded-full border border-line-strong bg-card px-3 text-sm text-fg"
+              className="inline-flex min-h-11 min-w-11 items-center gap-2 rounded-full border border-line-strong bg-card px-3 text-sm text-fg"
             >
               {skill}
               <X size={14} aria-hidden="true" />

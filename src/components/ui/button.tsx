@@ -32,7 +32,7 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: "min-h-9 px-3 text-sm",
+  sm: "min-h-11 px-3 text-sm",
   md: "min-h-11 px-4 text-sm",
   lg: "min-h-12 px-6 text-base",
 };
@@ -68,20 +68,6 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       .filter(Boolean)
       .join(" ");
 
-    const content = (
-      <>
-        {isLoadingState ? (
-          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-        ) : (
-          leftIcon
-        )}
-
-        <Slottable>{children}</Slottable>
-
-        {!loading && rightIcon}
-      </>
-    );
-
     if (asChild) {
       return (
         <Slot
@@ -99,7 +85,13 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           }}
           {...props}
         >
-          {content}
+          {isLoadingState ? (
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+          ) : (
+            leftIcon
+          )}
+          <Slottable>{children}</Slottable>
+          {!loading && rightIcon}
         </Slot>
       );
     }
@@ -113,7 +105,13 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         onClick={onClick}
         {...props}
       >
-        {content}
+        {isLoadingState ? (
+          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+        ) : (
+          leftIcon
+        )}
+        {children}
+        {!loading && rightIcon}
       </button>
     );
   },

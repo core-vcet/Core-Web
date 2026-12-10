@@ -55,7 +55,7 @@ export function SectionHeading({
       {action && (
         <Link
           href={action.href}
-          className="inline-flex items-center gap-1.5 min-h-[44px] md:min-h-0 shrink-0 text-fg font-medium hover:underline rounded"
+          className="inline-flex min-h-11 min-w-11 items-center gap-1.5 shrink-0 text-fg font-medium hover:underline rounded"
         >
           <span>{action.label}</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

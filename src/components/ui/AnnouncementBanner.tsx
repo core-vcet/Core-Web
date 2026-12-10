@@ -199,7 +199,7 @@ export function AnnouncementBanner({
           {currentAnnouncement.href && (
             <Link
               href={currentAnnouncement.href}
-              className="mt-1 inline-flex min-h-8 items-center gap-1 font-medium text-fg hover:underline"
+              className="mt-1 inline-flex min-h-11 min-w-11 items-center gap-1 font-medium text-fg hover:underline"
             >
               Learn more
               <ArrowRight size={14} aria-hidden="true" />
