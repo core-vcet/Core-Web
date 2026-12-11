@@ -74,6 +74,7 @@ import RegistrationModalSection from "./sections/RegistrationModalSection";
 import ScrollTypingSection from "./sections/ScrollTypingSection";
 import { FeaturedProjectCardSection } from "./sections/FeaturedProjectCardSection";
 import { ProjectRowSection } from "./sections/ProjectRowSection";
+import { ProjectModalSection } from "./sections/ProjectModalSection";
 import PodiumSection from "./sections/PodiumSection";
 import { LeaderboardTableSection } from "./sections/LeaderboardTableSection";
 import { ProjectTabsSection } from "./sections/ProjectTabsSection";
@@ -1047,6 +1048,7 @@ export default function UIShowcasePage() {
       <EventCardSection />
       <FeaturedProjectCardSection />
       <ProjectRowSection />
+      <ProjectModalSection />
       <PodiumSection />
       <LeaderboardTableSection />
       <ProjectTabsSection />
