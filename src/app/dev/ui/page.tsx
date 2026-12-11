@@ -1,7 +1,5 @@
-
 "use client";
 
-import PeopleFiltersSection from "./sections/PeopleFiltersSection";
 import { useState } from "react";
 import Link from "next/link";
 import {
@@ -19,6 +17,9 @@ import {
 } from "lucide-react";
 
 import ThemeToggleSection from "./sections/ThemeToggleSection";
+import { AvatarSection } from "./sections/AvatarSection";
+import { MemberRowSection } from "./sections/MemberRowSection";
+import PeopleFiltersSection from "./sections/PeopleFiltersSection";
 import { Button } from "@/components/ui/button";
 import { SocialLinks, type SocialLinkItem } from "@/components/ui/SocialLinks";
 import { TechChip } from "@/components/ui/TechChip";
@@ -300,7 +301,7 @@ function BackToTopButtonSection() {
 
       <div className="space-y-3 rounded-xl border border-line-strong bg-card p-5">
         <p className="text-sm font-medium text-fg">
-          Forced Visible Preview (44Ã—44px, rounded-full, bg-card)
+          Forced Visible Preview (44×44px, rounded-full, bg-card)
         </p>
         <div className="flex items-center gap-4">
           <BackToTopButton forceVisible className="!static" />
@@ -312,7 +313,7 @@ function BackToTopButtonSection() {
       </div>
 
       <div className="flex h-[500px] items-center justify-center rounded-xl border border-dashed border-line-strong bg-card/50 p-5 text-center text-sm text-fg3">
-        Tall scroll spacer â€” scroll down past 400px to test the fixed
+        Tall scroll spacer — scroll down past 400px to test the fixed
         bottom-right BackToTopButton in action.
       </div>
     </section>
@@ -386,6 +387,8 @@ export default function UIShowcasePage() {
       </header>
 
       <ThemeToggleSection />
+      <AvatarSection />
+      <MemberRowSection />
 
       {/* StatCard */}
       <section className="space-y-4">
@@ -913,7 +916,7 @@ export default function UIShowcasePage() {
           keyword="PROJECTS"
           descriptor="what we're building"
           description="A selection of community work."
-          action={{ label: "All projects â†’", href: "/projects" }}
+          action={{ label: "All projects →", href: "/projects" }}
         />
       </section>
 
@@ -934,46 +937,6 @@ export default function UIShowcasePage() {
             Modal content remains monochrome and keyboard accessible.
           </p>
         </Modal>
-      </section>
-
-      {/* Event layouts */}
-      <section className="space-y-6" id="event-layouts">
-        <h2 className="text-xl font-semibold">
-          EventRow and EventPosterCard
-        </h2>
-        <EventRow
-          event={{
-            slug: "open-demo",
-            title: "Open engineering workshop",
-            series: "Workshop",
-            audience: "open_to_all",
-            startsAt: "2026-12-15T10:30:00+05:30",
-            venue: "Main Seminar Hall",
-            team: "CoRE Systems",
-            capacity: 80,
-            registeredCount: 24,
-            status: "open",
-          }}
-          onOpen={() => setDemoMessage("Event opened")}
-        />
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <EventPosterCard
-            event={{
-              slug: "closed-demo",
-              title: "Completed community project showcase",
-              series: "Showcase",
-              audience: "vcet_only",
-              startsAt: "2026-11-10T09:00:00+05:30",
-              venue: "Innovation Lab",
-              capacity: 60,
-              registeredCount: 60,
-              status: "completed",
-            }}
-            onOpen={() => setDemoMessage("Event opened")}
-          />
-          <EventPosterCardSkeleton />
-        </div>
-        <EventRowSkeleton />
       </section>
 
       <BackToTopButtonSection />
