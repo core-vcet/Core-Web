@@ -19,6 +19,7 @@ import {
 import ThemeToggleSection from "./sections/ThemeToggleSection";
 import { AvatarSection } from "./sections/AvatarSection";
 import { MemberRowSection } from "./sections/MemberRowSection";
+import { PeopleScrollerSection } from "./sections/PeopleScrollerSection";
 import PeopleFiltersSection from "./sections/PeopleFiltersSection";
 import { Button } from "@/components/ui/button";
 import { SocialLinks, type SocialLinkItem } from "@/components/ui/SocialLinks";
@@ -389,6 +390,7 @@ export default function UIShowcasePage() {
       <ThemeToggleSection />
       <AvatarSection />
       <MemberRowSection />
+      <PeopleScrollerSection />
 
       {/* StatCard */}
       <section className="space-y-4">
