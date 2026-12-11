@@ -1,4 +1,6 @@
-﻿import { PhotoSlot } from "@/components/ui/PhotoSlot";
+﻿import Link from "next/link";
+
+import { PhotoSlot } from "@/components/ui/PhotoSlot";
 
 export interface HeroEmblemProps {
   nextEvent?: {
@@ -32,7 +34,7 @@ export function HeroEmblem({
       aria-label="CoRE community"
       className="mx-auto flex w-full max-w-md flex-col items-center gap-8"
     >
-      <div className="relative flex aspect-square w-full max-w-[22rem] items-center justify-center">
+      <div className="relative flex aspect-square w-full max-w-[22rem] items-center justify-center overflow-hidden">
         <div
           className="emblem-orbit absolute inset-[5%] rounded-full border-2 border-dashed border-line"
           aria-hidden="true"
@@ -65,8 +67,8 @@ export function HeroEmblem({
         />
 
         {nextEvent && (
-          <a
-            href={`?event=${encodeURIComponent(nextEvent.slug)}`}
+          <Link
+            href={`/events?event=${encodeURIComponent(nextEvent.slug)}`}
             className="flex min-w-0 items-center gap-4 border border-t-0 border-line bg-card px-4 py-3 transition-colors hover:bg-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg"
           >
             <time
@@ -84,7 +86,7 @@ export function HeroEmblem({
               →
             </span>
             <span className="sr-only">View event</span>
-          </a>
+          </Link>
         )}
       </div>
     </section>
