@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { MembershipStatus, Prisma } from "@prisma/client";
+import { ApprovalStatus, MembershipStatus, Prisma } from "@prisma/client";
 import { PeopleQuery, PublicMemberDetail, PublicMemberSummary } from "@/types/people.schema";
 
 export const PUBLIC_MEMBER_SELECT = {
@@ -74,13 +74,25 @@ export const PUBLIC_MEMBER_SELECT = {
 export async function getPublicMembers(query: PeopleQuery): Promise<{
   items: PublicMemberSummary[];
   nextCursor: string | null;
+  total: number;
+  facets: {
+    batches: string[];
+    skills: string[];
+  };
 }> {
-  const { search, skill, year, status, cursor, limit } = query;
+  const { search, skill, skills, year, status, role, cursor, limit } = query;
+  const effectiveStatus =
+    status ??
+    (role === "Alumni"
+      ? MembershipStatus.ALUMNI
+      : role
+        ? MembershipStatus.ACTIVE
+        : undefined);
 
   const whereConditions: Prisma.MemberWhereInput[] = [
     {
-      membershipStatus: status
-        ? status
+      membershipStatus: effectiveStatus
+        ? effectiveStatus
         : { in: [MembershipStatus.ACTIVE, MembershipStatus.ALUMNI] },
     },
   ];
@@ -90,6 +102,7 @@ export async function getPublicMembers(query: PeopleQuery): Promise<{
       OR: [
         { displayName: { contains: search, mode: "insensitive" } },
         { username: { contains: search, mode: "insensitive" } },
+        { department: { contains: search, mode: "insensitive" } },
         {
           skills: {
             some: {
@@ -103,12 +116,37 @@ export async function getPublicMembers(query: PeopleQuery): Promise<{
     });
   }
 
-  if (skill) {
+  const selectedSkills = Array.from(
+    new Set([...(skills ?? []), ...(skill ? [skill] : [])]),
+  );
+  selectedSkills.forEach((selectedSkill) => {
     whereConditions.push({
       skills: {
         some: {
           skill: {
-            name: { equals: skill, mode: "insensitive" },
+            name: { equals: selectedSkill, mode: "insensitive" },
+          },
+        },
+      },
+    });
+  });
+
+  if (role === "Community Lead") {
+    whereConditions.push({
+      projects: {
+        some: {
+          isLead: true,
+          project: { approvalStatus: ApprovalStatus.PUBLISHED },
+        },
+      },
+    });
+  } else if (role === "Member") {
+    whereConditions.push({
+      NOT: {
+        projects: {
+          some: {
+            isLead: true,
+            project: { approvalStatus: ApprovalStatus.PUBLISHED },
           },
         },
       },
@@ -125,41 +163,83 @@ export async function getPublicMembers(query: PeopleQuery): Promise<{
     AND: whereConditions,
   };
 
-  const members = await prisma.member.findMany({
-    where,
-    take: limit + 1,
-    cursor: cursor ? { id: cursor } : undefined,
-    skip: cursor ? 1 : 0,
-    orderBy: { createdAt: "desc" },
-    select: {
-      id: true,
-      username: true,
-      displayName: true,
-      avatarUrl: true,
-      department: true,
-      batchYear: true,
-      skills: {
-        select: {
-          skill: {
-            select: {
-              name: true,
+  const [members, total, batchRows, skillRows] = await prisma.$transaction([
+    prisma.member.findMany({
+      where,
+      take: limit + 1,
+      cursor: cursor ? { id: cursor } : undefined,
+      skip: cursor ? 1 : 0,
+      orderBy: { createdAt: "desc" },
+      select: {
+        id: true,
+        username: true,
+        displayName: true,
+        avatarUrl: true,
+        department: true,
+        batchYear: true,
+        membershipStatus: true,
+        skills: {
+          select: {
+            skill: {
+              select: {
+                name: true,
+              },
             },
           },
         },
-      },
-      _count: {
-        select: {
-          projects: {
-            where: {
-              project: {
-                approvalStatus: "PUBLISHED",
+        links: {
+          select: {
+            url: true,
+          },
+        },
+        projects: {
+          where: {
+            project: { approvalStatus: ApprovalStatus.PUBLISHED },
+          },
+          select: {
+            isLead: true,
+          },
+        },
+        _count: {
+          select: {
+            projects: {
+              where: {
+                project: {
+                  approvalStatus: ApprovalStatus.PUBLISHED,
+                },
               },
             },
           },
         },
       },
-    },
-  });
+    }),
+    prisma.member.count({ where }),
+    prisma.member.findMany({
+      where: {
+        membershipStatus: {
+          in: [MembershipStatus.ACTIVE, MembershipStatus.ALUMNI],
+        },
+      },
+      distinct: ["batchYear"],
+      orderBy: { batchYear: "desc" },
+      select: { batchYear: true },
+    }),
+    prisma.skill.findMany({
+      where: {
+        members: {
+          some: {
+            member: {
+              membershipStatus: {
+                in: [MembershipStatus.ACTIVE, MembershipStatus.ALUMNI],
+              },
+            },
+          },
+        },
+      },
+      orderBy: { name: "asc" },
+      select: { name: true },
+    }),
+  ]);
 
   let nextCursor: string | null = null;
   if (members.length > limit) {
@@ -167,29 +247,55 @@ export async function getPublicMembers(query: PeopleQuery): Promise<{
     nextCursor = nextItem?.id ?? null;
   }
 
-  const items: PublicMemberSummary[] = members.map((m) => ({
-    id: m.id,
-    username: m.username,
-    name: m.displayName,
-    photoUrl: m.avatarUrl,
-    title: m.department,
-    batch: m.batchYear,
-    skills: m.skills.map((s) => s.skill.name),
-    projectCount: m._count.projects,
-  }));
+  const items: PublicMemberSummary[] = members.map((member) => {
+    const isLead = member.projects.some((project) => project.isLead);
+    const githubHandle = member.links
+      .map((link) =>
+        /^https?:\/\/(?:www\.)?github\.com\/([^/?#]+)/i.exec(link.url)?.[1],
+      )
+      .find(Boolean);
 
-  return { items, nextCursor };
+    return {
+      id: member.id,
+      username: member.username,
+      name: member.displayName,
+      photoUrl: member.avatarUrl,
+      title: member.department,
+      department: member.department,
+      batch: member.batchYear,
+      skills: member.skills.map((memberSkill) => memberSkill.skill.name),
+      projectCount: member._count.projects,
+      role:
+        member.membershipStatus === MembershipStatus.ALUMNI
+          ? "Alumni"
+          : isLead
+            ? "Community Lead"
+            : "Member",
+      isLead,
+      ...(githubHandle ? { githubHandle } : {}),
+    };
+  });
+
+  return {
+    items,
+    nextCursor,
+    total,
+    facets: {
+      batches: batchRows.map((member) => String(member.batchYear)),
+      skills: skillRows.map((item) => item.name),
+    },
+  };
 }
 
-export async function getPublicMemberByUsername(
-  username: string
+export async function getPublicMemberByIdOrUsername(
+  identity: string,
 ): Promise<PublicMemberDetail | null> {
   const member = await prisma.member.findFirst({
     where: {
-      username: {
-        equals: username,
-        mode: "insensitive",
-      },
+      OR: [
+        { id: identity },
+        { username: { equals: identity, mode: "insensitive" } },
+      ],
       membershipStatus: { in: [MembershipStatus.ACTIVE, MembershipStatus.ALUMNI] },
     },
     select: PUBLIC_MEMBER_SELECT,
@@ -233,4 +339,10 @@ export async function getPublicMemberByUsername(
     })),
     events: [],
   };
+}
+
+export async function getPublicMemberByUsername(
+  username: string,
+): Promise<PublicMemberDetail | null> {
+  return getPublicMemberByIdOrUsername(username);
 }

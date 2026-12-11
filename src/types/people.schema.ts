@@ -4,6 +4,21 @@ import { MembershipStatus } from "@prisma/client";
 export const peopleQuerySchema = z.object({
   search: z.string().trim().optional(),
   skill: z.string().trim().optional(),
+  skills: z
+    .string()
+    .optional()
+    .transform((value) =>
+      value
+        ? Array.from(
+            new Set(
+              value
+                .split(",")
+                .map((skill) => skill.trim())
+                .filter(Boolean),
+            ),
+          )
+        : undefined,
+    ),
   year: z
     .string()
     .optional()
@@ -12,6 +27,7 @@ export const peopleQuerySchema = z.object({
   status: z
     .enum([MembershipStatus.ACTIVE, MembershipStatus.ALUMNI])
     .optional(),
+  role: z.enum(["Member", "Community Lead", "Alumni"]).optional(),
   cursor: z.string().optional(),
   limit: z
     .string()
@@ -34,9 +50,13 @@ export interface PublicMemberSummary {
   name: string;
   photoUrl: string | null;
   title: string | null;
+  department?: string;
   batch: number;
   skills: string[];
   projectCount: number;
+  role?: string;
+  isLead?: boolean;
+  githubHandle?: string;
 }
 
 export interface PublicMemberDetail extends PublicMemberSummary {

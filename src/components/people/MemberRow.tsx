@@ -1,6 +1,7 @@
 "use client";
 
 import { Avatar } from "@/components/ui/Avatar";
+import { Badge } from "@/components/ui/badge";
 import { TechChip } from "@/components/ui/TechChip";
 
 export interface MemberRowProps {
@@ -10,6 +11,8 @@ export interface MemberRowProps {
     avatarUrl?: string;
     role: string;
     batch: string;
+    department?: string;
+    isLead?: boolean;
     skills: string[];
     githubHandle?: string;
     contributionCount?: number;
@@ -35,12 +38,25 @@ export function MemberRow({ member, onSelect }: MemberRowProps) {
 
       <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-            <span className="break-words font-semibold text-fg">
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
+            <span className="break-words [overflow-wrap:anywhere] font-semibold text-fg">
               {member.name}
             </span>
-            <span className="text-sm text-fg2">{member.role}</span>
-            <span className="font-mono text-xs text-fg2">{member.batch}</span>
+            {member.role === "Alumni" ? (
+              <Badge variant="outline">Alumni</Badge>
+            ) : (
+              <span className="min-w-0 break-words [overflow-wrap:anywhere] text-sm text-fg2">
+                {member.role}
+              </span>
+            )}
+            <span className="whitespace-nowrap font-mono text-xs text-fg2">
+              {member.batch}
+            </span>
+            {member.department && (
+              <span className="min-w-0 break-words text-xs text-fg3">
+                {member.department}
+              </span>
+            )}
           </div>
 
           {hasExtras && (
@@ -53,7 +69,7 @@ export function MemberRow({ member, onSelect }: MemberRowProps) {
               {typeof member.contributionCount === "number" && (
                 <span className="font-mono tabular-nums">
                   {member.contributionCount}{" "}
-                  {member.contributionCount === 1 ? "commit" : "commits"}
+                  {member.contributionCount === 1 ? "project" : "projects"}
                 </span>
               )}
             </div>

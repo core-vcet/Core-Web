@@ -10,8 +10,10 @@ export async function GET(req: NextRequest) {
     const parsed = peopleQuerySchema.safeParse({
       search: searchParams.get("search") || undefined,
       skill: searchParams.get("skill") || undefined,
+      skills: searchParams.get("skills") || undefined,
       year: searchParams.get("year") || undefined,
       status: searchParams.get("status") || undefined,
+      role: searchParams.get("role") || undefined,
       cursor: searchParams.get("cursor") || undefined,
       limit: searchParams.get("limit") || undefined,
     });

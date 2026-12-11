@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getPublicMemberByUsername } from "@/services/member.service";
+import { getPublicMemberByIdOrUsername } from "@/services/member.service";
 
 interface RouteParams {
   params: {
@@ -9,15 +9,15 @@ interface RouteParams {
 
 export async function GET(_req: NextRequest, { params }: RouteParams) {
   try {
-    const { id: username } = params;
-    if (!username) {
+    const { id } = params;
+    if (!id) {
       return NextResponse.json(
         { error: "Username is required" },
         { status: 400 }
       );
     }
 
-    const member = await getPublicMemberByUsername(username);
+    const member = await getPublicMemberByIdOrUsername(id);
     if (!member) {
       return NextResponse.json(
         { error: "Member not found" },
