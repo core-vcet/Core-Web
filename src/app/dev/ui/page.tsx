@@ -82,6 +82,7 @@ import PillarGridSection from "./sections/PillarGridSection";
 import MilestoneTimelineSection from "./sections/MilestoneTimelineSection";
 import { GalleryGridSection } from "./sections/GalleryGridSection";
 import { LightboxSection } from "./sections/LightboxSection";
+import { AchievementCardSection } from "@/components/achievements/AchievementCardSection";
 
 import { MetricsBar } from "@/components/home/MetricsBar";
 import { MetricsBarSkeleton } from "@/components/home/MetricsBarSkeleton";
@@ -1055,6 +1056,7 @@ export default function UIShowcasePage() {
       <PeopleFiltersSection />
       <GalleryGridSection />
       <LightboxSection />
+      <AchievementCardSection />
     </div>
   );
 }
