@@ -34,6 +34,13 @@ npm run dev
 
 Open http://localhost:3000.
 
+### Join-page mock submission
+
+Set `NEXT_PUBLIC_USE_MOCKS="true"` only in an explicitly mock/development environment to replace the
+Join form's `POST /api/join` submission with a local success response. Leave it unset or `"false"`
+for real submissions. This setting does not fake recruitment status or existing application status;
+those values continue to come from `/api/settings` and `/api/join`.
+
 ## Docs
 
 - [Product Requirements](docs/PRD.md)
