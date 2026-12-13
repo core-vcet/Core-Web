@@ -9,6 +9,27 @@ export interface PublicMember {
   skills: string[];
   githubHandle?: string;
   contributionCount?: number;
+  bio?: string;
+  email?: string;
+  links: Array<{
+    type: "github" | "linkedin" | "website";
+    url: string;
+  }>;
+  projects: Array<{
+    slug: string;
+    title: string;
+    role: "lead" | "contributor";
+  }>;
+  events: Array<{
+    slug: string;
+    title: string;
+    startsAt: string;
+  }>;
+  achievements: Array<{
+    id: string;
+    title: string;
+    awardedAt: string;
+  }>;
 }
 
 export interface MembersPage {
@@ -68,6 +89,40 @@ function getGithubHandle(value: unknown): string | undefined {
   return undefined;
 }
 
+function readLinks(value: unknown): PublicMember["links"] {
+  if (!Array.isArray(value)) return [];
+  const links: PublicMember["links"] = [];
+  for (const link of value) {
+    if (!isRecord(link)) continue;
+    const url = readString(link.url);
+    if (!url) continue;
+    const rawType =
+      readString(link.type) ?? readString(link.title) ?? readString(link.icon);
+    const lower = rawType?.toLowerCase();
+    if (lower?.includes("github") || /^https?:\/\/(?:www\.)?github\.com\//i.test(url)) {
+      links.push({ type: "github", url });
+    } else if (
+      lower?.includes("linkedin") ||
+      /^https?:\/\/(?:www\.)?linkedin\.com\//i.test(url)
+    ) {
+      links.push({ type: "linkedin", url });
+    } else if (
+      lower?.includes("website") ||
+      lower?.includes("web") ||
+      lower?.includes("globe")
+    ) {
+      links.push({ type: "website", url });
+    }
+  }
+  return links;
+}
+
+function readDate(value: unknown): string | undefined {
+  if (typeof value !== "string" && !(value instanceof Date)) return undefined;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
+}
+
 export function toPublicMember(value: unknown): PublicMember {
   if (!isRecord(value)) {
     throw new MembersApiError("Invalid member data", 500);
@@ -119,6 +174,42 @@ export function toPublicMember(value: unknown): PublicMember {
       : typeof value.projectCount === "number"
         ? value.projectCount
         : undefined;
+  const links = readLinks(value.links);
+  const projects = Array.isArray(value.projects)
+    ? value.projects.flatMap((project) => {
+        if (!isRecord(project)) return [];
+        const slug = readString(project.slug);
+        const title = readString(project.title);
+        if (!slug || !title) return [];
+        const role =
+          project.isLead === true ||
+          String(project.role ?? "").toLowerCase() === "lead"
+            ? "lead"
+            : "contributor";
+        return [{ slug, title, role: role as "lead" | "contributor" }];
+      })
+    : [];
+  const events = Array.isArray(value.events)
+    ? value.events.flatMap((event) => {
+        if (!isRecord(event)) return [];
+        const slug = readString(event.slug);
+        const title = readString(event.title);
+        const startsAt = readDate(event.startsAt);
+        return slug && title && startsAt ? [{ slug, title, startsAt }] : [];
+      })
+    : [];
+  const achievements = Array.isArray(value.achievements)
+    ? value.achievements.flatMap((achievement) => {
+        if (!isRecord(achievement)) return [];
+        const id = readString(achievement.id);
+        const title = readString(achievement.title);
+        const awardedAt =
+          readDate(achievement.awardedAt) ?? readDate(achievement.date);
+        return id && title && awardedAt
+          ? [{ id, title, awardedAt }]
+          : [];
+      })
+    : [];
 
   return {
     id,
@@ -136,6 +227,12 @@ export function toPublicMember(value: unknown): PublicMember {
     skills,
     ...(githubHandle ? { githubHandle } : {}),
     ...(contributionCount !== undefined ? { contributionCount } : {}),
+    ...(readString(value.bio) ? { bio: readString(value.bio) } : {}),
+    ...(readString(value.email) ? { email: readString(value.email) } : {}),
+    links,
+    projects,
+    events,
+    achievements,
   };
 }
 

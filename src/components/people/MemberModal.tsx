@@ -9,6 +9,10 @@ import { Modal } from "@/components/ui/Modal";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { TechChip } from "@/components/ui/TechChip";
+import { SocialLinks } from "@/components/ui/SocialLinks";
+import { ProfileProjects } from "@/components/people/ProfileProjects";
+import { ProjectModal } from "@/components/projects/ProjectModal";
+import { useModalParam } from "@/lib/hooks/useModalParam";
 import {
   fetchMember,
   MembersApiError,
@@ -18,6 +22,8 @@ import {
 interface MemberModalProps {
   memberId: string | null;
   onClose: () => void;
+  previewMember?: PublicMember;
+  previewState?: "loading" | "not-found" | "error";
 }
 
 type MemberRequestState = "loading" | "loaded" | "not-found" | "error";
@@ -43,12 +49,23 @@ function MemberModalSkeleton() {
   );
 }
 
-export function MemberModal({ memberId, onClose }: MemberModalProps) {
+export function MemberModal({
+  memberId,
+  onClose,
+  previewMember,
+  previewState,
+}: MemberModalProps) {
   const [member, setMember] = React.useState<PublicMember | null>(null);
   const [state, setState] = React.useState<MemberRequestState>("loading");
   const [attempt, setAttempt] = React.useState(0);
+  const [projectSlug, openProject, closeProject] = useModalParam("project");
 
   React.useEffect(() => {
+    if (previewMember || previewState) {
+      setMember(previewMember ?? null);
+      setState(previewState ?? "loaded");
+      return;
+    }
     if (!memberId) {
       setMember(null);
       setState("loading");
@@ -74,9 +91,23 @@ export function MemberModal({ memberId, onClose }: MemberModalProps) {
       });
 
     return () => controller.abort();
-  }, [attempt, memberId]);
+  }, [attempt, memberId, previewMember, previewState]);
+
+  const projects = member?.projects ?? [];
+  const events = member?.events ?? [];
+  const achievements = member?.achievements ?? [];
+  const githubLink =
+    member?.links.find((link) => link.type === "github")?.url ??
+    (member?.githubHandle
+      ? `https://github.com/${encodeURIComponent(member.githubHandle.replace(/^@/, ""))}`
+      : undefined);
+  const socialLinks =
+    member?.links
+      .filter((link) => link.type !== "github")
+      .map((link) => ({ type: link.type, url: link.url })) ?? [];
 
   return (
+    <>
     <Modal
       open={Boolean(memberId)}
       onClose={onClose}
@@ -109,11 +140,31 @@ export function MemberModal({ memberId, onClose }: MemberModalProps) {
               <Badge variant={member.role === "Alumni" ? "outline" : "filled"}>
                 {member.role}
               </Badge>
+              <p
+                className={
+                  member.isLead
+                    ? "break-words font-display text-2xl min-[480px]:text-[24px] text-fg"
+                    : "break-words font-sans text-lg text-fg"
+                }
+              >
+                {member.name}
+              </p>
               <p className="break-words text-sm text-fg2">
                 Batch {member.batch} · {member.department}
               </p>
             </div>
           </div>
+
+          {member.bio && (
+            <section className="space-y-2">
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-fg">
+                Biography
+              </h3>
+              <p className="whitespace-pre-wrap text-sm leading-6 text-fg2">
+                {member.bio}
+              </p>
+            </section>
+          )}
 
           {member.skills.length > 0 && (
             <section className="space-y-3">
@@ -128,13 +179,80 @@ export function MemberModal({ memberId, onClose }: MemberModalProps) {
             </section>
           )}
 
+          {(socialLinks.length > 0 || member.email) && (
+            <section className="space-y-3">
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-fg">
+                Public links
+              </h3>
+              <div className="flex flex-wrap items-center gap-3">
+                <SocialLinks links={socialLinks} />
+                {member.email && (
+                  <Button asChild variant="secondary">
+                    <a href={`mailto:${member.email}`}>Email</a>
+                  </Button>
+                )}
+              </div>
+            </section>
+          )}
+
+          <section className="space-y-3">
+            <h3 className="text-sm font-semibold uppercase tracking-wide text-fg">
+              Projects
+            </h3>
+            <ProfileProjects projects={projects} onSelect={openProject} />
+          </section>
+
+          <section className="space-y-3">
+            <h3 className="text-sm font-semibold uppercase tracking-wide text-fg">
+              Events participated
+            </h3>
+            {events.length === 0 ? (
+              <p className="text-sm text-fg3">No events added yet.</p>
+            ) : (
+              <ul className="space-y-2">
+                {events.map((event) => (
+                  <li
+                    key={event.slug}
+                    className="rounded-lg border border-line px-4 py-3"
+                  >
+                    <p className="font-medium text-fg">{event.title}</p>
+                    <p className="mt-1 text-xs text-fg3">
+                      {new Date(event.startsAt).toLocaleDateString()}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section className="space-y-3">
+            <h3 className="text-sm font-semibold uppercase tracking-wide text-fg">
+              Achievements
+            </h3>
+            {achievements.length === 0 ? (
+              <p className="text-sm text-fg3">No achievements added yet.</p>
+            ) : (
+              <ul className="space-y-2">
+                {achievements.map((achievement) => (
+                  <li
+                    key={achievement.id}
+                    className="rounded-lg border border-line px-4 py-3"
+                  >
+                    <p className="font-medium text-fg">{achievement.title}</p>
+                    <p className="mt-1 text-xs text-fg3">
+                      {new Date(achievement.awardedAt).toLocaleDateString()}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
           <div className="flex flex-wrap items-center gap-3 border-t border-line pt-5">
-            {member.githubHandle && (
+            {githubLink && (
               <Button asChild variant="secondary">
                 <a
-                  href={`https://github.com/${encodeURIComponent(
-                    member.githubHandle.replace(/^@/, ""),
-                  )}`}
+                  href={githubLink}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -152,5 +270,7 @@ export function MemberModal({ memberId, onClose }: MemberModalProps) {
         </div>
       ) : null}
     </Modal>
+    <ProjectModal slug={projectSlug} onClose={closeProject} />
+    </>
   );
 }

@@ -40,6 +40,10 @@ describe("members API mapper", () => {
       department: "Computer Science",
       skills: ["TypeScript"],
       contributionCount: 2,
+      links: [],
+      projects: [],
+      events: [],
+      achievements: [],
     });
   });
 

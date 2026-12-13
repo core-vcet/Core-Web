@@ -19,6 +19,7 @@ import {
 import ThemeToggleSection from "./sections/ThemeToggleSection";
 import { AvatarSection } from "./sections/AvatarSection";
 import { MemberRowSection } from "./sections/MemberRowSection";
+import { MemberModalSection } from "./sections/MemberModalSection";
 import { PeopleScrollerSection } from "./sections/PeopleScrollerSection";
 import PeopleFiltersSection from "./sections/PeopleFiltersSection";
 import { Button } from "@/components/ui/button";
@@ -392,6 +393,7 @@ export default function UIShowcasePage() {
       <ThemeToggleSection />
       <AvatarSection />
       <MemberRowSection />
+      <MemberModalSection />
       <PeopleScrollerSection />
 
       {/* StatCard */}

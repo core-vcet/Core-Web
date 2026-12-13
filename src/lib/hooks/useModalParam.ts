@@ -16,14 +16,14 @@ export function useModalParam(key: string): [
   const open = React.useCallback((nextValue: string) => {
     const params = new URLSearchParams(searchParams.toString());
     params.set(key, nextValue);
-    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+    router.push(`${pathname}?${params.toString()}`, { scroll: false });
   }, [key, pathname, router, searchParams]);
 
   const close = React.useCallback(() => {
     const params = new URLSearchParams(searchParams.toString());
     params.delete(key);
     const query = params.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    router.push(query ? `${pathname}?${query}` : pathname, { scroll: false });
   }, [key, pathname, router, searchParams]);
 
   return [value, open, close];

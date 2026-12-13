@@ -63,6 +63,7 @@ export interface PublicMemberDetail extends PublicMemberSummary {
   bio: string | null;
   department: string;
   status: MembershipStatus;
+  isLead: boolean;
   email?: string | null;
   links: Array<{
     title: string;
@@ -83,10 +84,9 @@ export interface PublicMemberDetail extends PublicMemberSummary {
     description: string | null;
     date: Date | null;
   }>;
-  events?: Array<{
-    id: string;
+  events: Array<{
     title: string;
     slug: string;
-    status: string;
+    startsAt: string;
   }>;
 }

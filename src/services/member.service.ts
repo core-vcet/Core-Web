@@ -50,6 +50,7 @@ export const PUBLIC_MEMBER_SELECT = {
     where: {
       achievement: {
         verified: true,
+        public: true,
       },
     },
     select: {
@@ -67,6 +68,31 @@ export const PUBLIC_MEMBER_SELECT = {
   user: {
     select: {
       email: true,
+      eventOrganizers: {
+        select: {
+          event: {
+            select: {
+              title: true,
+              slug: true,
+              startAt: true,
+              status: true,
+            },
+          },
+        },
+      },
+      eventRegistrations: {
+        select: {
+          status: true,
+          event: {
+            select: {
+              title: true,
+              slug: true,
+              startAt: true,
+              status: true,
+            },
+          },
+        },
+      },
     },
   },
 } as const;
@@ -305,10 +331,41 @@ export async function getPublicMemberByIdOrUsername(
     return null;
   }
 
+  const publicEvents = new Map<
+    string,
+    { title: string; slug: string; startsAt: string }
+  >();
+  for (const organizer of member.user.eventOrganizers) {
+    if (organizer.event.status === "DRAFT" || organizer.event.status === "CANCELLED") {
+      continue;
+    }
+    publicEvents.set(organizer.event.slug, {
+      title: organizer.event.title,
+      slug: organizer.event.slug,
+      startsAt: organizer.event.startAt.toISOString(),
+    });
+  }
+  for (const registration of member.user.eventRegistrations) {
+    if (
+      registration.status === "CANCELLED" ||
+      registration.status === "NO_SHOW" ||
+      registration.event.status === "DRAFT" ||
+      registration.event.status === "CANCELLED"
+    ) {
+      continue;
+    }
+    publicEvents.set(registration.event.slug, {
+      title: registration.event.title,
+      slug: registration.event.slug,
+      startsAt: registration.event.startAt.toISOString(),
+    });
+  }
+
   return {
     id: member.id,
     username: member.username,
     name: member.displayName,
+    isLead: member.projects.some((project) => project.isLead),
     photoUrl: member.avatarUrl,
     title: member.department,
     batch: member.batchYear,
@@ -337,7 +394,7 @@ export async function getPublicMemberByIdOrUsername(
       description: a.achievement.description,
       date: a.achievement.date,
     })),
-    events: [],
+    events: Array.from(publicEvents.values()),
   };
 }
 
