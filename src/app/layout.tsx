@@ -36,14 +36,14 @@ export default function RootLayout({
           <div id="app-root" className="flex min-h-screen flex-col">
             <a
               href="#main"
-              className="sr-only z-[100] rounded-md bg-accent px-4 py-3 text-accent-contrast focus:not-sr-only focus:absolute focus:left-4 focus:top-4"
+              className="sr-only z-[100] inline-flex min-h-11 items-center rounded-md bg-accent px-4 py-3 text-accent-contrast focus:not-sr-only focus:absolute focus:left-4 focus:top-4"
             >
               Skip to main content
             </a>
 
             <Header />
 
-            <main id="main" className="flex-1">
+            <main id="main" className="flex-1 scroll-mt-24">
               {children}
             </main>
 

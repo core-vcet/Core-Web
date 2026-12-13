@@ -236,6 +236,7 @@ export function ContactForm() {
             placeholder="Tell us how we can help..."
             maxLength={2000}
             rows={6}
+            className="scroll-mb-20"
           />
           <p className="text-right text-sm text-fg3" aria-live="polite">
             {(values.message ?? "").length} / 2000
