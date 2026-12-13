@@ -10,7 +10,7 @@ const opportunities = [
 export function WhatYouCanDo() {
   return (
     <aside className="rounded-xl border border-line bg-card p-5 sm:p-6">
-      <h2 className="font-display text-2xl text-fg">What you can do in CoRE</h2>
+      <h2 className="font-sans text-2xl text-fg">What you can do in CoRE</h2>
       <ul className="mt-5 space-y-4">
         {opportunities.map(({ icon: Icon, text }) => (
           <li key={text} className="flex gap-3 text-sm text-fg2">

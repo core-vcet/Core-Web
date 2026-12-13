@@ -217,7 +217,7 @@ export function AnnouncementBanner({
               type="button"
               onClick={showPrevious}
               aria-label="Previous announcement"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-transparent text-fg2 hover:border-line hover:bg-card-hover hover:text-fg"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-line-strong text-fg2 hover:bg-card-hover hover:text-fg"
             >
               <ChevronLeft size={18} aria-hidden="true" />
             </button>
@@ -226,7 +226,7 @@ export function AnnouncementBanner({
               type="button"
               onClick={showNext}
               aria-label="Next announcement"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-transparent text-fg2 hover:border-line hover:bg-card-hover hover:text-fg"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-line-strong text-fg2 hover:bg-card-hover hover:text-fg"
             >
               <ChevronRight size={18} aria-hidden="true" />
             </button>
@@ -240,7 +240,7 @@ export function AnnouncementBanner({
                   : "Pause announcement rotation"
               }
               aria-pressed={isManuallyPaused}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-transparent text-fg2 hover:border-line hover:bg-card-hover hover:text-fg"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-line-strong text-fg2 hover:bg-card-hover hover:text-fg"
             >
               {isManuallyPaused ? (
                 <Play size={16} aria-hidden="true" />

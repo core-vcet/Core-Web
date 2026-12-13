@@ -53,7 +53,7 @@ export function Toast({ toast, onDismiss }: ToastProps) {
       className={[
         "flex w-full items-start gap-3 rounded-xl",
         "border border-line border-l-4 border-l-accent",
-        "bg-card p-4 shadow-xl",
+        "bg-card p-4",
         "animate-in fade-in slide-in-from-bottom-2",
       ].join(" ")}
     >
@@ -83,7 +83,7 @@ export function Toast({ toast, onDismiss }: ToastProps) {
         type="button"
         onClick={() => onDismiss(toast.id)}
         aria-label="Dismiss notification"
-        className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg border border-transparent text-fg2 transition-colors hover:border-line hover:bg-card-hover hover:text-fg"
+        className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg border border-line-strong text-fg2 transition-colors hover:bg-card-hover hover:text-fg"
       >
         <X size={18} aria-hidden="true" />
       </button>

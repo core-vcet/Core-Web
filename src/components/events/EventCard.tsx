@@ -73,7 +73,7 @@ export function EventCard({
           width={1200}
           height={176}
           unoptimized
-          className="h-44 w-full object-cover"
+          className="core-photo h-44 w-full object-cover"
         />
       )}
 

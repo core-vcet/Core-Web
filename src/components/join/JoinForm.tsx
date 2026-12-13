@@ -119,7 +119,7 @@ export function JoinForm() {
         aria-live="polite"
       >
         <CheckCircle2 className="mx-auto h-10 w-10 text-fg" aria-hidden="true" />
-        <h2 className="mt-4 font-display text-3xl text-fg">Application received</h2>
+        <h2 className="mt-4 font-sans text-3xl text-fg">Application received</h2>
         <p className="mt-3 text-base text-fg2">
           Application received. We&apos;ll review it and get back to you by email.
         </p>

@@ -80,7 +80,7 @@ export function SocialLinks({ links, size = "md", className = "" }: SocialLinksP
             target={item.platform === "email" ? undefined : "_blank"}
             rel={item.platform === "email" ? undefined : "noopener noreferrer"}
             aria-label={ariaLabel}
-            className={`inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent text-fg2 hover:border-line hover:bg-card-hover hover:text-fg ${
+            className={`inline-flex shrink-0 items-center justify-center rounded-lg border border-line-strong text-fg2 transition-colors hover:bg-card-hover hover:text-fg ${
               size === "sm" ? "h-11 w-11" : "h-11 w-11"
             }`}
           >

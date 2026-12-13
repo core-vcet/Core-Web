@@ -7,6 +7,7 @@ import { EventRules } from "@/components/events/EventRules";
 import { EventStatusBadge } from "@/components/events/EventStatusBadge";
 import { RegistrationPass } from "@/components/events/RegistrationPass";
 import { ScheduleTimeline } from "@/components/events/ScheduleTimeline";
+import { Badge } from "@/components/ui/badge";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/button";
@@ -201,7 +202,7 @@ export function EventModal({
                 alt={`${event.title} poster`}
                 fill
                 sizes="(min-width: 1024px) 768px, 100vw"
-                className="object-cover"
+                className="core-photo object-cover"
               />
             </div>
           ) : (
@@ -279,9 +280,9 @@ export function EventModal({
           <div className="flex flex-wrap items-center gap-3 border-t border-line pt-5">
             {registration ? (
               <>
-                <span className="rounded-full border border-line-strong px-3 py-2 text-sm font-medium text-fg">
+                <Badge variant="filled">
                   Registered
-                </span>
+                </Badge>
                 <a
                   href="#event-pass"
                   onClick={(clickEvent) => {

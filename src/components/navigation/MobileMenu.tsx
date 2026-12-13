@@ -53,7 +53,7 @@ export default function MobileMenu() {
         aria-expanded={isOpen}
         aria-controls="mobile-navigation"
         onClick={() => setIsOpen((previous) => !previous)}
-        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-fg hover:bg-card-hover"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-line-strong text-fg hover:bg-card-hover"
       >
         {isOpen ? <X size={24} /> : <Menu size={24} />}
       </button>
@@ -69,7 +69,7 @@ export default function MobileMenu() {
               type="button"
               aria-label="Close navigation menu"
               onClick={() => setIsOpen(false)}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-fg hover:bg-card-hover"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-line-strong text-fg hover:bg-card-hover"
             >
               <X size={24} />
             </button>

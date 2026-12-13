@@ -67,7 +67,7 @@ export function FeaturedProjectCard({
                 width={40}
                 height={40}
                 unoptimized
-                className="h-10 w-10 rounded-full border border-line object-cover"
+                className="core-photo h-10 w-10 rounded-full border border-line object-cover"
               />
             ) : (
               <span

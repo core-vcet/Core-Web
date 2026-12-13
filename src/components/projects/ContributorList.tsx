@@ -39,7 +39,7 @@ export function ContributorList({
               type="button"
               onClick={() => onSelectMember(contributor.id)}
               aria-label={`View ${contributor.name}'s profile`}
-              className="flex min-h-11 w-full items-center gap-3 rounded-lg border border-line px-3 py-2 text-left transition-colors hover:bg-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg"
+              className="flex min-h-11 w-full items-center gap-3 rounded-lg border border-line-strong px-3 py-2 text-left transition-colors hover:bg-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg"
             >
               <Avatar
                 name={contributor.name}

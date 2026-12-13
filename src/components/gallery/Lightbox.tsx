@@ -97,7 +97,7 @@ export function Lightbox({
             width={1600}
             height={900}
             sizes="(min-width: 768px) 80vw, 100vw"
-            className="h-auto max-h-[60vh] w-auto max-w-full object-contain"
+            className="core-photo h-auto max-h-[60vh] w-auto max-w-full object-contain"
           />
         </div>
 

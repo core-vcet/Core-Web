@@ -262,7 +262,7 @@ export function ProjectsBoard() {
                   type="button"
                   onClick={loadMore}
                   disabled={loadingMore}
-                  className="min-h-11 rounded-lg border border-line-strong px-5 text-sm font-medium text-fg hover:bg-card-hover disabled:opacity-60"
+                  className="min-h-11 rounded-lg border border-line-strong px-5 text-sm font-medium text-fg hover:bg-card-hover disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {loadingMore ? "Loading…" : "Load more"}
                 </button>

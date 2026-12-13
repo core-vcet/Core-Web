@@ -49,7 +49,7 @@ export function MemberRow({ member, onSelect }: MemberRowProps) {
                 {member.role}
               </span>
             )}
-            <span className="whitespace-nowrap font-mono text-xs text-fg2">
+            <span className="whitespace-nowrap text-xs text-fg2">
               {member.batch}
             </span>
             {member.department && (
@@ -62,7 +62,7 @@ export function MemberRow({ member, onSelect }: MemberRowProps) {
           {hasExtras && (
             <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-fg2">
               {member.githubHandle && (
-                <span className="font-mono">
+                <span>
                   @{member.githubHandle.replace(/^@/, "")}
                 </span>
               )}

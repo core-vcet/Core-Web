@@ -24,7 +24,7 @@ export function EventPosterCard({
 
   return (
     <article className="overflow-hidden rounded-lg border border-line bg-card">
-      <button type="button" onClick={() => onOpen(event.slug)} className="block aspect-video w-full border-b border-line bg-bg2 text-fg3">
+      <button type="button" onClick={() => onOpen(event.slug)} className="group block aspect-video w-full border-b border-line bg-bg2 text-fg3">
         {event.posterUrl ? (
           <span className="relative block h-full w-full">
             <Image
@@ -32,7 +32,7 @@ export function EventPosterCard({
               alt={`${event.title} poster`}
               fill
               sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
-              className="object-cover"
+              className="core-photo object-cover group-hover:grayscale-0 group-focus-visible:grayscale-0"
             />
           </span>
         ) : "Photo here: event poster"}

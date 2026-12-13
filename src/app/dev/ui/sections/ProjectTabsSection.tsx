@@ -52,7 +52,7 @@ export function ProjectTabsSection() {
             onCategoryChange={setSelected}
             onQueryChange={() => undefined}
           />
-          <p className="text-xs text-fg3">
+          <p className="text-sm text-fg3">
             Only the domain tab row scrolls horizontally.
           </p>
         </div>

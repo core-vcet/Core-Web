@@ -353,7 +353,7 @@ export function RegistrationModal({
             <>
               <div
                 role="status"
-                className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-center text-sm text-amber-600"
+                className="rounded-lg border border-line bg-bg2 p-3 text-center text-sm text-fg2"
               >
                 Demo preview only. This QR pass is not valid for event entry.
               </div>
@@ -395,7 +395,7 @@ export function RegistrationModal({
           {currentState === "error" && (
             <div
               role="alert"
-              className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-600"
+              className="rounded-lg border border-line-strong bg-bg2 p-3 text-sm text-fg"
             >
               We could not complete your registration. Please check your
               connection and try again. Your entered details will be preserved.
@@ -488,7 +488,7 @@ export function RegistrationModal({
                 />
 
                 {fieldErrors["team.name"] && (
-                  <p className="mt-1 text-sm text-red-500">
+                  <p                   className="mt-1 text-sm text-fg">
                     {fieldErrors["team.name"]}
                   </p>
                 )}
@@ -515,14 +515,14 @@ export function RegistrationModal({
                   className="min-h-[100px] w-full rounded-lg border border-line-strong bg-bg px-3 py-2 text-base text-fg placeholder:text-fg3 focus-visible:border-fg"
                 />
 
-                <p className="mt-1 text-xs text-fg3">
+                <p className="mt-1 text-sm text-fg3">
                   Enter up to 10 existing account email addresses, separated
                   by commas or new lines. You are added automatically as
                   team leader.
                 </p>
 
                 {fieldErrors["team.memberEmails"] && (
-                  <p className="mt-1 text-sm text-red-500">
+                  <p                   className="mt-1 text-sm text-fg">
                     {fieldErrors["team.memberEmails"]}
                   </p>
                 )}
@@ -533,7 +533,7 @@ export function RegistrationModal({
           {formError && (
             <p
               role="alert"
-              className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-600"
+              className="rounded-lg border border-line-strong bg-bg2 p-3 text-sm text-fg"
             >
               {formError}
             </p>

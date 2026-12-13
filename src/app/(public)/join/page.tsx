@@ -44,7 +44,7 @@ function ExistingApplication({ application }: { application: JoinApplication }) 
       aria-live="polite"
     >
       <Icon className="mx-auto h-10 w-10 text-fg" aria-hidden="true" />
-      <h2 className="mt-5 font-display text-3xl text-fg">
+      <h2 className="mt-5 font-sans text-3xl text-fg">
         {heading}
       </h2>
       <p className="mt-3 text-base text-fg2">
@@ -134,7 +134,7 @@ export default function JoinPage() {
       {state.kind === "unauthenticated" && (
         <section className="mx-auto mt-10 max-w-2xl rounded-xl border border-line bg-card p-5 text-center sm:p-8">
           <LogIn className="mx-auto h-10 w-10 text-fg" aria-hidden="true" />
-          <h2 className="mt-5 font-display text-3xl text-fg">
+          <h2 className="mt-5 font-sans text-3xl text-fg">
             Sign in to apply
           </h2>
           <p className="mt-3 text-base text-fg2">

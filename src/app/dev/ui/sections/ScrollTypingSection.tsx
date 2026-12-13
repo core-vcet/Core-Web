@@ -22,7 +22,7 @@ export default function ScrollTypingSection() {
           reservedHeightClass="min-h-[2.5rem]"
           className="text-2xl font-semibold leading-tight text-fg"
         />
-        <p className="text-xs text-fg3">
+        <p className="text-sm text-fg3">
           Default typing speed: 25 milliseconds per character.
         </p>
       </div>

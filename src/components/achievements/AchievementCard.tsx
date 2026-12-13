@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
+import { Badge } from "@/components/ui/badge";
 import type { AchievementCardData } from "@/components/achievements/types";
 
 export function AchievementCard({
@@ -28,10 +29,13 @@ export function AchievementCard({
           <h2 className="min-w-0 break-words text-lg font-semibold leading-snug text-fg">
             {achievement.title}
           </h2>
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line-strong px-2.5 py-1 text-xs font-medium text-fg2">
-            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+          <Badge
+            variant="outline"
+            className="shrink-0"
+            icon={<ShieldCheck className="h-3.5 w-3.5" />}
+          >
             Verified
-          </span>
+          </Badge>
         </div>
 
         <dl className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-sm text-fg2">

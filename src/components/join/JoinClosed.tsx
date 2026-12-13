@@ -6,7 +6,7 @@ export function JoinClosed() {
   return (
     <section className="mx-auto mt-10 max-w-2xl rounded-xl border border-line bg-card p-5 text-center sm:p-8">
       <LockKeyhole className="mx-auto h-10 w-10 text-fg" aria-hidden="true" />
-      <h2 className="mt-5 font-display text-3xl text-fg">
+      <h2 className="mt-5 font-sans text-3xl text-fg">
         Recruitment is closed right now
       </h2>
       <p className="mt-3 text-base text-fg2">

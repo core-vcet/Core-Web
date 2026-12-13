@@ -24,15 +24,15 @@ export function AvatarSection() {
           <div className="flex flex-wrap items-center gap-6">
             <div className="flex flex-col items-center gap-1.5">
               <Avatar name="Dhanya Hegde" src={SAMPLE_PHOTO_URL} size={32} />
-              <span className="font-mono text-xs text-fg3">32px</span>
+              <span className="text-xs text-fg3">32px</span>
             </div>
             <div className="flex flex-col items-center gap-1.5">
               <Avatar name="Aarav Kulkarni" src={SAMPLE_PHOTO_URL} size={40} />
-              <span className="font-mono text-xs text-fg3">40px</span>
+              <span className="text-xs text-fg3">40px</span>
             </div>
             <div className="flex flex-col items-center gap-1.5">
               <Avatar name="Ananya Rao" src={SAMPLE_PHOTO_URL} size={64} />
-              <span className="font-mono text-xs text-fg3">64px</span>
+              <span className="text-xs text-fg3">64px</span>
             </div>
           </div>
         </div>
@@ -44,15 +44,15 @@ export function AvatarSection() {
           <div className="flex flex-wrap items-center gap-6">
             <div className="flex flex-col items-center gap-1.5">
               <Avatar name="Dhanya H" size={32} />
-              <span className="font-mono text-xs text-fg3">32px</span>
+              <span className="text-xs text-fg3">32px</span>
             </div>
             <div className="flex flex-col items-center gap-1.5">
               <Avatar name="Rohan Shetty" size={40} />
-              <span className="font-mono text-xs text-fg3">40px</span>
+              <span className="text-xs text-fg3">40px</span>
             </div>
             <div className="flex flex-col items-center gap-1.5">
               <Avatar name="Meera Nair" size={64} />
-              <span className="font-mono text-xs text-fg3">64px</span>
+              <span className="text-xs text-fg3">64px</span>
             </div>
           </div>
         </div>
