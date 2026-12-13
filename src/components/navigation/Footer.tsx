@@ -41,6 +41,14 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/contact"
+                  className="text-sm text-fg2 hover:text-fg"
+                >
+                  Contact
+                </Link>
+              </li>
             </ul>
           </div>
 

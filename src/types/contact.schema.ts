@@ -29,7 +29,7 @@ export const contactInquirySchema = z
       "SPONSORSHIP",
       "MEMBERSHIP",
       "OTHER",
-    ]),
+    ]).default("GENERAL"),
 
     subject: z
       .string()
@@ -49,9 +49,7 @@ export const contactInquirySchema = z
       .max(100, "Organization cannot exceed 100 characters")
       .optional(),
 
-    consent: z.literal(true, {
-      errorMap: () => ({ message: "Consent is required" }),
-    }),
+    consent: z.literal(true).optional(),
 
     website: z.literal("").optional(),
   })

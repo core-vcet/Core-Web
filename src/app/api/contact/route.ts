@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 
 import {
   badRequest,
-  created,
+  ok,
   zodErrorToDetails,
 } from "@/lib/api-response";
 import { createContactInquiry } from "@/services/contact.service";
@@ -87,7 +87,7 @@ export async function POST(request: Request) {
     typeof body.website === "string" &&
     body.website.trim().length > 0
   ) {
-    return created({
+    return ok({
       inquiryId: randomUUID(),
       message: "Thanks! We'll get back to you soon.",
     });
@@ -106,7 +106,7 @@ export async function POST(request: Request) {
   try {
     const inquiry = await createContactInquiry(result.data);
 
-    return created({
+    return ok({
       inquiryId: inquiry.inquiryId,
       message: "Thanks! We'll get back to you soon.",
     });

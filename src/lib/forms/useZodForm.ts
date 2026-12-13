@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type {
   ChangeEvent,
   FocusEvent,
@@ -35,6 +35,7 @@ export function useZodForm<T extends z.ZodTypeAny>(
   const [errors, setErrors] = useState<Errors>({});
   const [touched, setTouched] = useState<Partial<Record<FieldName, boolean>>>({});
   const [submitting, setSubmitting] = useState(false);
+  const submittingRef = useRef(false);
 
   /**
    * Extract the validation error for a particular field.
@@ -137,7 +138,7 @@ nextValue = target.checked
   ) {
     event.preventDefault();
 
-    if (submitting) return;
+    if (submittingRef.current) return;
 
     const result = schema.safeParse(values);
 
@@ -170,11 +171,13 @@ nextValue = target.checked
     }
 
     setErrors({});
+    submittingRef.current = true;
     setSubmitting(true);
 
     try {
       await onSubmit(result.data);
     } finally {
+      submittingRef.current = false;
       setSubmitting(false);
     }
   }
@@ -196,6 +199,7 @@ nextValue = target.checked
     setValues((initialValues ?? {}) as Values);
     setErrors({});
     setTouched({});
+    submittingRef.current = false;
     setSubmitting(false);
   }
 

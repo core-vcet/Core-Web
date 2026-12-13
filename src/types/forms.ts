@@ -18,10 +18,15 @@ export const joinSchema = z.object({
 export type JoinInput = z.infer<typeof joinSchema>;
 
 export const contactSchema = z.object({
-  name: z.string().trim().min(2, "Please enter your name").max(80),
-  email: z.string().trim().email("Enter a valid email address"),
-  subject: z.string().trim().min(3, "Subject is too short").max(120),
-  message: z.string().trim().min(10, "Message must be at least 10 characters").max(2000),
+  name: z.string().trim().min(2, "Please enter your name").max(80).default(""),
+  email: z.string().trim().email("Enter a valid email address").default(""),
+  subject: z.string().trim().min(3, "Subject is too short").max(120).default(""),
+  message: z
+    .string()
+    .trim()
+    .min(10, "Message must be at least 10 characters")
+    .max(2000)
+    .default(""),
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;
