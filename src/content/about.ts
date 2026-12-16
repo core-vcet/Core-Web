@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Cpu, Lightbulb, Users, Wrench } from "lucide-react";
+import { Code, Lightbulb, Users, Wrench } from "lucide-react";
 
 export interface Pillar {
   title: string;
@@ -22,24 +22,28 @@ export const whoWeAre =
 
 export const pillars: Pillar[] = [
   {
-    title: "Build",
-    description: "TODO: confirm copy",
+    title: "Technical Workshops",
+    description:
+      "Build robots, design circuits, and practice engineering skills in hands-on workshops led by experts.",
     icon: Wrench,
   },
   {
-    title: "Explore",
-    description: "TODO: confirm copy",
+    title: "Coding Competitions",
+    description:
+      "Sharpen your programming skills by competing to find creative solutions to coding challenges.",
+    icon: Code,
+  },
+  {
+    title: "Hackathons",
+    description:
+      "Work in a team to solve real-world problems with resources and support from CoRE.",
     icon: Lightbulb,
   },
   {
-    title: "Collaborate",
-    description: "TODO: confirm copy",
+    title: "Networking Opportunities",
+    description:
+      "Meet industry professionals, alumni, and fellow students from across the country.",
     icon: Users,
-  },
-  {
-    title: "Engineer",
-    description: "TODO: confirm copy",
-    icon: Cpu,
   },
 ];
 

@@ -56,7 +56,7 @@ The application is structured into three clear operational layers, allowing inde
 ```
 +-------------------------------------------------------------------------+
 | Layer 1: PUBLIC SHOWCASE                                                |
-|   - High-performance SSR/SSG pages (Home, About, Projects, Events,     |
+|   - High-performance SSR/SSG pages (Home, Projects, Events,            |
 |     People Directory, Achievements, Gallery, Contact)                   |
 |   - Open access, SEO optimized, instant loading                          |
 +-------------------------------------------------------------------------+
@@ -103,7 +103,7 @@ Core-Web/
 ├── public/                     # Static media, icons, and assets
 ├── src/
 │   ├── app/                    # Next.js App Router
-│   │   ├── (public)/           # Public route group (home, about, projects, events)
+│   │   ├── (public)/           # Public route group (projects, events, /about redirect)
 │   │   ├── (member)/           # Authenticated member dashboard and profiles
 │   │   ├── (admin)/            # Admin management dashboard
 │   │   ├── api/                # REST endpoints and webhooks

@@ -7,8 +7,7 @@ export default function PillarGridSection() {
       <div>
         <h2 className="text-xl font-semibold">PillarGrid</h2>
         <p className="mt-1 text-sm text-fg3">
-          A bordered two-column list; the four-pillar content is not active on
-          the public About page.
+          The responsive grid used for Our Offerings on the home page.
         </p>
       </div>
       <div className="rounded-xl border border-line-strong bg-card p-5">

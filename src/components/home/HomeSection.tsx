@@ -23,15 +23,17 @@ export function HomeSection({
   children,
 }: HomeSectionProps) {
   return (
-    <section className="mx-auto w-full max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
-      <SectionHeader
-        keyword={keyword}
-        descriptor={descriptor}
-        description={description}
-        action={action}
-      />
-      <div className="min-w-0">
-        <Suspense fallback={fallback}>{children}</Suspense>
+    <section className="border-t border-div even:bg-bg2">
+      <div className="mx-auto w-full max-w-7xl space-y-8 px-4 py-14 sm:px-6 md:py-20 lg:space-y-12 lg:px-8 lg:py-24">
+        <SectionHeader
+          keyword={keyword}
+          descriptor={descriptor}
+          description={description}
+          action={action}
+        />
+        <div className="min-w-0">
+          <Suspense fallback={fallback}>{children}</Suspense>
+        </div>
       </div>
     </section>
   );

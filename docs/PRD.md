@@ -102,9 +102,8 @@ Three distinct areas, clearly separated.
 
 ```
 Home
-About
-  - Vision, mission, objectives, what CoRE does
-  - Leadership message (founder/coordinator)
+  - Who We Are
+  - Our Offerings
 Projects
   - Project listing (filter by tech/category/status)
   - Project detail
@@ -128,7 +127,7 @@ Footer (quick links, social, location)
 - *Members* renamed **People** (includes alumni and leadership).
 - *CoRE Unbounded* and *CoRE Unleashed* are **events**, not top-level sections (see section 9). They can be featured on Home.
 - *Announcements* become a data feature shown in several places, with an optional archive page.
-- *Founder's message* lives on About, with a short excerpt on Home.
+- Existing `/about` links redirect to `/#who-we-are`. The mission, timeline and leadership message are outside the current homepage scope.
 
 ### 4.2 Authenticated member platform
 
@@ -173,7 +172,7 @@ Playground (future, members only)
 | # | Feature | Area | Priority | Source |
 | --- | --- | --- | --- | --- |
 | F1 | Home page | Public | P0 | All |
-| F2 | About + leadership message | Public | P0 | Madhura, Akshatha |
+| F2 | Who We Are and Our Offerings on Home | Public | P0 | Madhura, Akshatha |
 | F3 | Project system | Public + Member | P0 | Madhura, Jnanesh |
 | F4 | Member profiles + directory | Public + Member | P0 | Madhura, Jnanesh |
 | F5 | Event system (listing, detail, past events) | Public + Admin | P0 | All |
@@ -199,7 +198,7 @@ Playground (future, members only)
 | --- | --- |
 | Events (Madhura), Events + Event Registration (Jnanesh), Events + Unbounded/Unleashed + Schedule + Rules + Registration (Akshatha) | One **Event system** with schedule, rules, registration, results |
 | Gallery in Madhura and Akshatha | One **Gallery** with albums linked to events |
-| About, Contact, Home in all three | Standard public pages, content editable from admin |
+| About, Contact, Home in all three | Home includes the community introduction and offerings as static copy. Contact remains separate. |
 | Members (Madhura) and Profiles (Jnanesh) | One **Member profile** system |
 | Projects (Madhura) and Project listing (Jnanesh) | One **Project system** tied to profiles |
 
@@ -235,22 +234,25 @@ Playground ──> Auth + infrastructure + security review (everything else firs
 
 **Not** a generic corporate landing page. No stock photos, no empty slogans.
 
-### 6.1 Sections (top to bottom)
+### 6.1 Planned sections (top to bottom)
+
+The current homepage shows the hero, announcements when available, Who We Are, Our Offerings, featured projects, upcoming events and the community showcase. The table also includes planned additions.
 
 | # | Section | Content | Data source | Priority |
 | --- | --- | --- | --- | --- |
-| 1 | **Header/Nav** | Logo, Projects, Events, People, About, Contact, **Join CoRE** button, Login | Static | P0 |
-| 2 | **Hero** | One strong statement of what CoRE is, a short tagline, a live visual (for example an animated project/code-themed element), two CTAs: *See what we build* and *Join CoRE* | Static + featured items | P0 |
-| 3 | **Live strip / Announcements** | Latest 1-3 announcements and registration deadlines | Announcements | P0 |
-| 4 | **Featured projects** | 3-6 projects with screenshot, one-line description, tech chips, "Open live" / "GitHub" | Projects (flagged featured) | P0 |
-| 5 | **Upcoming events** | Next events with date and Register button, plus an optional "just ended" highlight | Events | P0 |
-| 6 | **By the numbers (real)** | Projects built, events held, members, awards. Pulled from the database, not typed in | Aggregates | P1 |
-| 7 | **Achievements** | Recent wins/awards (3-4) | Achievements | P0 |
-| 8 | **People** | Rotating member spotlight or recent contributors | Members | P1 |
-| 9 | **Leadership message** | Short excerpt + link to About | Settings | P0 |
-| 10 | **Gallery strip** | Recent photos | Gallery | P0 |
-| 11 | **Join CoRE** | Short block that points to projects/events and the application | Static | P0 |
-| 12 | **Footer** | Logo, quick links, social, contact, college location, copyright | Settings | P0 |
+| 1 | **Header/Nav** | Logo, Home, Projects, Events, People, Achievements, Gallery, **Join CoRE** | Static | P0 |
+| 2 | **Hero** | CoRE wordmark, tagline, Join CoRE and Explore projects links, three benefits and a community panel | Static + community data | P0 |
+| 3 | **Announcements** | Show current announcements when available | Announcements | P0 |
+| 4 | **Who We Are** | Introduce the student community and its purpose | Static | P0 |
+| 5 | **Our Offerings** | Technical workshops, coding competitions, hackathons and networking opportunities | Static | P0 |
+| 6 | **Featured projects** | 3-6 projects with screenshot, one-line description, tech chips, "Open live" / "GitHub" | Projects (flagged featured) | P0 |
+| 7 | **Upcoming events** | Next events with date and Register button, plus an optional "just ended" highlight | Events | P0 |
+| 8 | **By the numbers (real)** | Projects built, events held, members, awards. Pulled from the database, not typed in | Aggregates | P1 |
+| 9 | **Achievements** | Recent wins/awards (3-4) | Achievements | P0 |
+| 10 | **People** | Rotating member spotlight or recent contributors | Members | P1 |
+| 11 | **Gallery strip** | Recent photos | Gallery | P0 |
+| 12 | **Join CoRE** | Short block that points to projects/events and the application | Static | P0 |
+| 13 | **Footer** | Logo, quick links, social, contact, college location, copyright | Settings | P0 |
 
 ### 6.2 UI requirements
 

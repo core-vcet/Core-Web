@@ -116,13 +116,15 @@ The shared `SectionHeader` appears on public pages and major homepage sections.
 - **Line 1:** Single uppercase keyword in `.font-display` (`text-3xl sm:text-5xl lg:text-6xl`, solid `var(--text)`).
 - **Line 2:** Secondary descriptor in Futura with `.text-outline` (`-webkit-text-stroke: 1.5px var(--text); color: transparent;`).
 - A full-width 1px divider sits below the header. Optional descriptions and actions sit below the title on small screens and align right from `md`.
-- On About, set `descriptionBelow` to keep **Center of Research and Excellence** left-aligned directly below the outlined **CoRE** at every width.
 
 ### 3.2 Varied-Density Section Layouts
 
 Avoid repeating identical card grids across sections:
 
-- The **homepage hero** stacks on small screens. From `lg`, each side spans six of twelve columns. The left side shows **CoRE**, “A place for collaboration and growth”, and the **Join CoRE** and **Explore projects** links. The community panel occupies the right side.
+- The **homepage hero** stacks on small screens. From `lg`, each side spans six of twelve columns. The left side shows **CoRE**, “A place for collaboration and growth”, and the **Join CoRE** and **Explore projects** links. Three benefits appear below the links. The community panel occupies the right side.
+- **Who We Are** spans the page on the secondary background. At `md` and above, the heading and introduction sit side by side. On smaller screens the heading comes first.
+- **Our Offerings** uses an introductory paragraph followed by four icon-led items. The grid has one column by default, two from `sm` and four from `lg`.
+- Use the existing theme colors, full-width bands and dividers to separate sections. On large screens allow 6-8rem of vertical padding per side, with less on smaller screens.
 - **Projects:** `1` large `12-column` Featured System hero card (`16:9` cover slot, lead avatar slot, max `4` tech chips + `+N` overflow, Live/Repo/Specs CTAs) followed by **compact horizontal list rows** for remaining systems.
 - **Events:**
   - _Home:_ Vertical **timeline rows** with `font-mono` date column (`MAR` / `14`), wrapping title (never truncated), type tag (`Workshop` / `Hackathon` / `Talk`), audience tag (`VCET Only` / `Open to all`), status pill (`OPEN` / `CLOSED` / `COMPLETED`), seat count (`[registered / capacity seats]`), and disabled `"Registration Closed"` button when closed.
@@ -137,14 +139,14 @@ Avoid repeating identical card grids across sections:
 
 | Route / Modal                  | UI Features & Controls                                                                                                                          | Live Backend Endpoint(s)                                                                                                                                                                         |
 | :----------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`#home`**                    | Hero, live announcements strip, featured project + compact rows, upcoming events timeline, leads scroller              | `GET /api/announcements`, `GET /api/projects`, `GET /api/events`, `GET /api/members`, `GET /api/settings`                                                                                        |
+| **`#home`**                    | Hero, announcements, Who We Are, Our Offerings, featured project + compact rows, upcoming events timeline, leads scroller              | `GET /api/announcements`, `GET /api/projects`, `GET /api/events`, `GET /api/members`, `GET /api/settings`                                                                                        |
 | **`#projects`**                | Domain filter tabs, search input, featured hero, compact project rows, and a project modal with cover, status, stack, team, demo, repository, and optional specs links | `GET /api/projects`, `GET /api/projects/[slug]`                                                                                                                                                  |
 | **`#events`**                  | Series filter tabs, `16:9` poster cards, seat counts, open/closed registration state                                                            | `GET /api/events`, `GET /api/events/[slug]`, `POST /api/events/[slug]/register`, `GET /api/me/registrations`                                                                                     |
 | **`#people`**                  | `4:5` portrait `scroll-snap` lead scroller + filtered, cursor-paginated member and alumni directory                                            | `GET /api/people`, `GET /api/people/[id]`                                                                                                                                                         |
 | **`#leaderboard`** _(Concept)_ | Opt-in privacy notice, category & semester filters, monochrome Top-3 podium, semantic `<table>`                                                 | _(Concept preview — future v1.1 contribution aggregator)_                                                                                                                                        |
 | **`#achievements`**            | Verified award cards with `16:9` certificate slot, issuer/year, team attribution                                                                | `GET /api/achievements`                                                                                                                                                                          |
 | **`#gallery`**                 | `16:9` full-color album/photo grid                                                                                                              | `GET /api/gallery`                                                                                                                                                                               |
-| **`#about`**                   | Stacked sections for Community (Who We Are), Our mission (What drives us), and Our journey (2024–2026 milestone timeline)                                                            | `GET /api/settings` + static copy                                                                                                                                                                |
+| **`/about`** | Redirects to `/#who-we-are` on Home. | No data fetch |
 | **`#join`**                    | Recruitment status gate (`joinOpen`), thumb-friendly builder application form                                                                   | `GET /api/settings`, `POST /api/join` (or `/api/membership/apply`), `GET /api/join`                                                                                                              |
 | **`#contact`** _(Footer only)_  | Contact page linked from the Footer, not the primary navigation. Plain Futura `CONTACT` heading (never display font); desktop two-column layout with email, `VCET, Puttur`, and social links on the left and the form on the right; mobile stacks the form first. Form fields: Name, Email, Subject, Message, with a `n / 2000` message counter, inline validation, loading submit button, success toast and panel, and a visually hidden honeypot. | `POST /api/contact` (`ContactInput`; `200` success, `400` field errors, `429` rate limit, `5xx` failure) |
 | **`#admin`**                   | 4-tab Admin Control Panel: Applications Queue, CoRExchange Logger, Events & Capacity Manager, Site Settings (`joinOpen`) & Audit Log            | `GET/PATCH /api/admin/applications*`, `POST/PATCH /api/admin/events*`, `PATCH /api/admin/settings`, `GET /api/admin/audit-logs`, `GET/PATCH /api/admin/members*`, `POST /api/admin/media/upload` |
@@ -157,11 +159,10 @@ Avoid repeating identical card grids across sections:
 1. **Theme Persistence & Zero Flash:**
    - An early inline `<script>` in `<head>` reads `localStorage.getItem('core_theme')` and sets `.dark` (default) or `.light` on `<html>` before first paint.
    - `toggleTheme()` updates `html` classes, persists to `localStorage`, and syncs `aria-pressed` across all `.theme-toggle-btn` buttons.
-2. **One-Shot Scroll Typing (`IntersectionObserver`):**
-   - Only the About mission uses scroll typing. Reserve `min-h-[5rem]` for the text. A `sr-only` span contains the full statement, and the animated paragraph uses `aria-hidden="true"`.
-   - On first intersection (`threshold: 0.05`), text types once at `~25ms/char` with no blinking cursor and no looping.
+2. **Homepage scrolling**
+   - Let sections grow with their content. Keep vertical scrolling continuous without scroll snapping or viewport-height minimums. The Who We Are anchor clears the sticky header.
 3. **Reduced Motion (`prefers-reduced-motion: reduce`):**
-   - Scroll-typing immediately renders the complete string on load; all CSS animations/transitions are disabled.
+   - Disable smooth scrolling and minimize CSS animations and transitions.
 4. **Keyboard, Focus & Touch Targets:**
    - **Minimum Tap Target:** `44px × 44px` (`min-h-[44px] min-w-[44px]`) for all buttons, nav controls, and mobile form inputs.
    - **Focus Ring:** High-contrast `:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }` (the soft `--text` still gives more than `11:1` against every surface).

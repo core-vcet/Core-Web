@@ -1,5 +1,7 @@
 # Responsive audit
 
+> This audit predates the Home and About merge. The Home and About results below do not cover the current homepage or the `/about` redirect.
+
 ## Scope and method
 
 Re-run on 2026-12-13 in the integrated Chromium browser against the local
